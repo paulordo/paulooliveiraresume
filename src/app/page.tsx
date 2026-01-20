@@ -1,22 +1,23 @@
 "use client";
 
 import { useState, useMemo } from 'react';
-import { personalData, experiences, projects } from '../data/resume';
-import { ExternalLink, Code2, Briefcase, GraduationCap, Sparkles, Filter, ChevronRight } from 'lucide-react';
+import { personalData, experiences, projects, certifications } from '../data/resume';
+import { ExternalLink, Code2, Briefcase, GraduationCap, Sparkles, Filter, ChevronRight, Archive, ArchiveX, FileUser } from 'lucide-react';
+import { CatEasterEgg } from '@/components/cateastergg';
 
 const App = () => {
   const [filter, setFilter] = useState('Todos');
 
   const categories = useMemo(() => ['Todos', ...new Set(projects.map(p => p.category))], []);
 
-  const filteredProjects = useMemo(() => 
+  const filteredProjects = useMemo(() =>
     filter === 'Todos' ? projects : projects.filter(p => p.category === filter),
     [filter]
   );
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden">
-      
+    <div className="relative min-h-screen bg-[#f8fafc] text-slate-900 font-sans selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden">
+
       {/* HEADER */}
       <header className="bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-6">
@@ -25,18 +26,18 @@ const App = () => {
               {personalData.name.toUpperCase()}
             </h1>
             <div className="flex items-center gap-2 mt-1 justify-center md:justify-start">
-              <Sparkles size={16} className="text-amber-500 fill-amber-500" />
+              <FileUser size={16} className="text-black-500" />
               <p className="text-lg font-semibold text-slate-600 leading-none">{personalData.role}</p>
             </div>
           </div>
-          
+
           <div className="flex gap-3">
             {personalData.contacts.map((contact, i) => (
-              <a 
-                key={i} 
-                href={contact.href} 
-                target="_blank" // ABRE EM NOVA GUIA
-                rel="noreferrer" // SEGURANÇA
+              <a
+                key={i}
+                href={contact.href}
+                target="_blank"
+                rel="noreferrer"
                 className="p-3 bg-slate-100 text-slate-600 hover:bg-blue-600 hover:text-white rounded-xl transition-all duration-300 hover:-translate-y-1 shadow-sm"
               >
                 <contact.icon size={20} />
@@ -52,7 +53,7 @@ const App = () => {
             <span className="w-8 h-[2px] bg-blue-600"></span>
             Sobre mim
           </h2>
-          <p className="text-2xl md:text-4xl font-medium leading-[1.4] text-slate-800 tracking-tight">
+          <p className="text-2xl md:text-2xl font-medium leading-[1.4] text-slate-800 tracking-tight">
             {personalData.pitch}
           </p>
         </section>
@@ -92,7 +93,7 @@ const App = () => {
           </div>
 
           <div className="lg:col-span-5 space-y-10">
-            {/* PROJETOS COM LINKS CORRIGIDOS */}
+            {/* PROJETOS */}
             <section className="bg-white p-8 rounded-[2.5rem] border border-slate-200 shadow-sm transition-all duration-500">
               <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center gap-3">
@@ -101,7 +102,7 @@ const App = () => {
                 </div>
                 <div className="flex items-center gap-2 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100">
                   <Filter size={12} className="text-slate-400" />
-                  <select 
+                  <select
                     className="text-[10px] font-bold uppercase tracking-wider bg-transparent outline-none cursor-pointer text-slate-600"
                     onChange={(e) => setFilter(e.target.value)}
                   >
@@ -112,11 +113,11 @@ const App = () => {
 
               <div className="space-y-4">
                 {filteredProjects.map((project, i) => (
-                  <a 
+                  <a
                     key={i}
-                    href={project.link} 
-                    target="_blank" // ABRE EM NOVA GUIA
-                    rel="noreferrer" // SEGURANÇA
+                    href={project.link}
+                    target="_blank"
+                    rel="noreferrer"
                     className="block p-5 rounded-2xl bg-slate-50 border border-transparent hover:border-blue-100 hover:bg-white hover:shadow-md transition-all duration-300 group"
                   >
                     <div className="flex justify-between items-start mb-2">
@@ -136,6 +137,7 @@ const App = () => {
               </div>
             </section>
 
+            {/* FORMAÇÃO ACADÊMICA */}
             <section className="relative overflow-hidden bg-blue-600 p-8 rounded-[2.5rem] text-white shadow-xl shadow-blue-200">
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-6">
@@ -149,11 +151,42 @@ const App = () => {
                 </div>
               </div>
             </section>
+
+            {/* CURSOS E CERTIFICAÇÕES */}
+            <section className="bg-white p-8 rounded-[2.5rem] border border-slate-200 shadow-sm">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="p-2 bg-slate-100 rounded-lg text-blue-600">
+                  <Sparkles size={20} />
+                </div>
+                <h2 className="text-xl font-bold text-slate-800">Cursos Complementares</h2>
+              </div>
+
+              <div className="space-y-6">
+                {certifications.map((cert, i) => (
+                  <div key={i} className="group">
+                    <h3 className="text-sm font-bold text-slate-800 group-hover:text-blue-600 transition-colors">
+                      {cert.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-1">
+                      {cert.institution} • {cert.year}
+                    </p>
+                    <div className="flex gap-2 mt-2">
+                      {cert.skills.map(skill => (
+                        <span key={skill} className="text-[9px] bg-slate-50 text-slate-400 px-2 py-0.5 rounded border border-slate-100 uppercase font-bold">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
           </div>
         </div>
       </main>
 
       <footer className="text-center py-12 border-t border-slate-100 text-slate-400 text-[10px] font-bold uppercase tracking-[0.4em]">
+      <CatEasterEgg />
         Paulo Oliveira &copy; {new Date().getFullYear()}
       </footer>
     </div>

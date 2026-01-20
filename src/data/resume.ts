@@ -47,18 +47,11 @@ export const experiences = [
 
 export const projects = [
   {
-    title: "OurHistory",
+    title: "Sistema CRM básico",
     category: "Web",
-    tech: ["HTML", "CSS", "JavaScript"],
-    description: "Aplicação web interativa para exibição de uma linha do tempo de eventos, com foco em layout responsivo, organização visual e interatividade no frontend.",
-    link: "https://github.com/paulordo/OurHistory"
-  },
-  {
-    title: "Portfólio / Currículo Pessoal",
-    category: "Web",
-    tech: ["HTML", "CSS"],
+    tech: ["TypeScript", "HTML"],
     description: "Página web estática para apresentação profissional, com estruturação semântica de conteúdo e foco em clareza e organização das informações.",
-    link: "https://github.com/paulordo/Paulo-Oliveira-Resume"
+    link: "https://github.com/paulordo/Basic-CRM-System"
   },
   {
     title: "React Calculator",
@@ -75,10 +68,32 @@ export const projects = [
     link: "https://github.com/paulordo/TubeLoad"
   },
   {
+    title: "OurHistory",
+    category: "Web",
+    tech: ["HTML", "CSS", "JavaScript"],
+    description: "Aplicação web interativa para exibição de uma linha do tempo de eventos, com foco em layout responsivo, organização visual e interatividade no frontend.",
+    link: "https://github.com/paulordo/OurHistory"
+  },
+  {
     title: "Epicontrol System",
     category: "Web",
     tech: ["HTML", "CSS"],
     description: "Projeto web focado na estruturação de layout e organização de páginas estáticas, utilizado para estudo e prática de construção de interfaces.",
     link: "https://github.com/paulordo/epicontrolsystem"
+  }
+];
+
+export const certifications = [
+  {
+    title: "Marketing, Logística, Recursos Humanos e Gestão Empresarial",
+    institution: "Instituto Avanza",
+    year: "2018",
+    skills: ["Gestão", "Processos"]
+  },
+  {
+    title: "Informática e Hardware",
+    institution: "Cenaic",
+    year: "2018",
+    skills: ["Hardware", "Infraestrutura"]
   }
 ];
