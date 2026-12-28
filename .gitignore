@@ -13,6 +13,11 @@
 # testing
 /coverage
 
+# local caches and build tools
+/.turbo
+/.cache
+/dist
+
 # next.js
 /.next/
 /out/
@@ -22,7 +27,12 @@
 
 # misc
 .DS_Store
+Thumbs.db
+Desktop.ini
 *.pem
+*.swp
+*.swo
+.idea/
 
 # debug
 npm-debug.log*
@@ -30,8 +40,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# local environment files
 .env*
+!.env.example
+!.env.*.example
 
 # vercel
 .vercel

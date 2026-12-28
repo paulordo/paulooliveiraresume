@@ -4,7 +4,7 @@ export const personalData = {
   name: "Paulo Ricardo de Oliveira",
   role: "Desenvolvedor Frontend (React / TypeScript)",
   age: 22,
-  location: "Rolândia, PR",
+  location: "Brasil, PR",
   pitch: "Desenvolvedor frontend com experiência prática em aplicações corporativas. Atuação focada em React e TypeScript, com atenção a regras de negócio, manutenção de sistemas existentes e integração com APIs.",
   contacts: [
     { icon: Mail, label: "E-mail", value: "pauloricardo10082003@gmail.com", href: "mailto:pauloricardo10082003@gmail.com" },

@@ -18,7 +18,7 @@ export const CatEasterEgg = () => {
     };
 
     return (
-        <div className="absolute bottom-0 right-10 z-[200] pointer-events-none w-64 h-64 flex items-end justify-center overflow-hidden">
+        <div className="absolute bottom-0 right-10 z-200 pointer-events-none w-64 h-64 flex items-end justify-center overflow-hidden">
             <AnimatePresence>
 
                 {/* PATINHA */}
