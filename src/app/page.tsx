@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { ExperienceCard } from "@/components/ExperienceCard";
 import {
   ArrowUpRight,
   BriefcaseBusiness,
@@ -14,7 +15,6 @@ import {
   Mail,
   MapPin,
   Moon,
-  Phone,
   Sun,
 } from "lucide-react";
 
@@ -551,10 +551,6 @@ export default function Home() {
                     <span>pauloricardo10082003@gmail.com</span>
                     <ArrowUpRight size={14} />
                   </a>
-                  <a href="tel:+5543988714724">
-                    <Phone size={16} />
-                    <span>(43) 9 8871-4724</span>
-                  </a>
                   <a
                     href="https://www.linkedin.com/in/paulo-oliveira-5a1913172/"
                     target="_blank"
@@ -595,22 +591,15 @@ export default function Home() {
                   const metric = "metric" in item ? item.metric : undefined;
 
                   return (
-                    <article className="experience-card" key={item.title}>
-                      <h4>{item.title}</h4>
-                      <div className="work-detail">
-                        <span>{t.activityLabel}</span>
-                        <p>{item.activity}</p>
-                      </div>
-                      {result && (
-                        <div className="work-detail work-result">
-                          <span>{t.resultLabel}</span>
-                          <div className="work-result-copy">
-                            {metric && <strong>{metric}</strong>}
-                            <p>{result}</p>
-                          </div>
-                        </div>
-                      )}
-                    </article>
+                    <ExperienceCard
+                      activity={item.activity}
+                      activityLabel={t.activityLabel}
+                      key={item.title}
+                      metric={metric}
+                      result={result}
+                      resultLabel={t.resultLabel}
+                      title={item.title}
+                    />
                   );
                 })}
               </div>
@@ -630,22 +619,15 @@ export default function Home() {
                   const metric = "metric" in item ? item.metric : undefined;
 
                   return (
-                    <article className="experience-card" key={item.title}>
-                      <h4>{item.title}</h4>
-                      <div className="work-detail">
-                        <span>{t.activityLabel}</span>
-                        <p>{item.activity}</p>
-                      </div>
-                      {result && (
-                        <div className="work-detail work-result">
-                          <span>{t.resultLabel}</span>
-                          <div className="work-result-copy">
-                            {metric && <strong>{metric}</strong>}
-                            <p>{result}</p>
-                          </div>
-                        </div>
-                      )}
-                    </article>
+                    <ExperienceCard
+                      activity={item.activity}
+                      activityLabel={t.activityLabel}
+                      key={item.title}
+                      metric={metric}
+                      result={result}
+                      resultLabel={t.resultLabel}
+                      title={item.title}
+                    />
                   );
                 })}
               </div>

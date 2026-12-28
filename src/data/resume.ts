@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Phone } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 
 export const personalData = {
   name: "Paulo Ricardo de Oliveira",
@@ -8,7 +8,6 @@ export const personalData = {
   pitch: "Desenvolvedor frontend com experiência prática em aplicações corporativas. Atuação focada em React e TypeScript, com atenção a regras de negócio, manutenção de sistemas existentes e integração com APIs.",
   contacts: [
     { icon: Mail, label: "E-mail", value: "pauloricardo10082003@gmail.com", href: "mailto:pauloricardo10082003@gmail.com" },
-    { icon: Phone, label: "Telefone", value: "(43) 9 8849-1487", href: "https://wa.me/5543988491487" },
     { icon: Github, label: "GitHub", value: "paulordo", href: "https://github.com/paulordo" },
     { icon: Linkedin, label: "LinkedIn", value: "Paulo Oliveira", href: "https://www.linkedin.com/in/paulo-oliveira-5a1913172/" },
   ]

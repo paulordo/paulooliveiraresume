@@ -445,14 +445,20 @@ button {
 
 .experience-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
 }
 
 .experience-card {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(140px, 0.7fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+  align-items: start;
+  column-gap: clamp(16px, 2vw, 28px);
+  row-gap: 8px;
+  min-width: 0;
+  width: 100%;
   overflow: hidden;
-  padding: 16px;
+  padding: clamp(14px, 1.7vw, 20px);
   border: 1px solid var(--border);
   border-top: 2px solid color-mix(in srgb, var(--accent) 64%, var(--border));
   border-radius: 7px;
@@ -470,14 +476,20 @@ button {
 }
 
 .experience-card h4 {
-  margin: 0 0 13px;
+  align-self: center;
+  margin: 0;
   font-size: 14px;
   font-weight: 650;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .work-detail + .work-detail {
-  margin-top: 10px;
+  margin-top: 0;
+}
+
+.experience-card:not(.has-result) > .work-detail {
+  grid-column: 2 / -1;
 }
 
 .work-detail > span {
@@ -495,6 +507,7 @@ button {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
 .work-result {
@@ -527,6 +540,7 @@ button {
 .work-result-copy > p {
   min-width: 0;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .trainee-entry {
@@ -773,6 +787,18 @@ button {
   .about-portrait {
     height: 290px;
   }
+
+  .experience-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .experience-card h4 {
+    grid-column: 1 / -1;
+  }
+
+  .experience-card:not(.has-result) > .work-detail {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 650px) {
@@ -936,14 +962,30 @@ button {
     text-align: left;
   }
 
-  .experience-grid,
   .skills-list {
     grid-template-columns: 1fr;
+  }
+
+  .experience-card {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .experience-card h4 {
+    grid-column: 1;
+  }
+
+  .experience-card:not(.has-result) > .work-detail {
+    grid-column: 1;
   }
 
   .experience-card,
   .skill-card {
     padding: 14px;
+  }
+
+  .work-result-copy {
+    gap: 8px;
   }
 
   .project-entry {
